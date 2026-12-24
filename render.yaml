@@ -1,0 +1,30 @@
+# Hospedagem da demonstração (moedas fictícias) na Render, pelo plano gratuito.
+services:
+  - type: web
+    name: arena-cinco
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 26.12.1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: arena-cinco-banco
+          property: connectionString
+      - key: CONTAS_TESTE
+        value: nao
+      - key: COOKIE_SEGURO
+        value: sim
+      - key: CONFIAR_PROXY
+        value: sim
+      - key: SEGREDO
+        generateValue: true
+      - key: ADMIN_SENHA
+        generateValue: true
+databases:
+  - name: arena-cinco-banco
+    plan: free
+    ipAllowList: []

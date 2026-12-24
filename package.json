@@ -1,0 +1,46 @@
+{
+  "name": "arena-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build --config web/vite.config.ts",
+    "start": "node --no-warnings server/index.ts",
+    "dev": "vite --config web/vite.config.ts",
+    "check": "tsc --noEmit",
+    "contas-teste": "node --no-warnings server/contas-teste.ts",
+    "test": "node --no-warnings --test --test-force-exit testes/*.test.ts",
+    "test:postgres": "node --no-warnings testes/com-postgres.ts",
+    "test:e2e": "node --no-warnings testes/e2e.ts",
+    "test:motores": "node --no-warnings --test --test-force-exit testes/dama.test.ts testes/naval.test.ts testes/sueca.test.ts testes/cores.test.ts testes/sinuca.test.ts",
+    "test:servidor": "node --no-warnings --test --test-force-exit testes/partidas.test.ts testes/integridade.test.ts testes/prazos.test.ts testes/contas.test.ts testes/campeonato.test.ts testes/treino.test.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "express": "^4.22.3",
+    "nodemailer": "^11.1.0",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "lucide-react": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
